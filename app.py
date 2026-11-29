@@ -38,7 +38,7 @@ if st.button("🛍️ Armar mi rutina ahora", type="primary"):
 
 if "carrito" in st.session_state:
     st.divider()
-    st.subheader("Tu Carrito Evento Especial (Modalidad Automática e Interactiva)")
+    st.subheader("Arma tu carrito")
     carrito = st.session_state["carrito"]
 
     if not carrito:
