@@ -5,6 +5,8 @@ from carrito_funcional import ejecutar_funcional
 
 st.set_page_config(page_title="Sbeaty - Arma tu Rutina", page_icon="✨", layout="centered")
 
+URL_TIENDA = "https://sbeaty2.mitiendanube.com/"
+
 st.title("✨ Sbeaty | Arma tu Rutina Ideal")
 st.write("Selecciona tu **tipo de piel** y tu **presupuesto** para armar tu carrito personalizado.")
 
@@ -43,10 +45,12 @@ if "carrito" in st.session_state:
         st.warning("No alcanzaron productos con ese presupuesto. Sube un poco el monto.")
     else:
         for i, prod in enumerate(carrito):
-            c1, c2, c3 = st.columns([4, 2, 1])
+            c1, c2, c3, c4 = st.columns([4, 2, 1.5, 1])
             c1.write(f"**{prod['nombre']}** ({prod['categoria']})")
             c2.write(f"${prod['precio']:,} CLP".replace(",", "."))
-            if c3.button("Quitar", key=f"del_{prod['id']}_{i}"):
+            url_prod = prod.get("url") or URL_TIENDA
+            c3.link_button("Comprar ↗", url_prod)
+            if c4.button("Quitar", key=f"del_{prod['id']}_{i}"):
                 carrito.pop(i)
                 st.session_state["carrito"] = carrito
                 st.rerun()
